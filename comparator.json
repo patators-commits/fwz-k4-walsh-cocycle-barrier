@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "FwzK4WalshCocycleBarrier.orthogonal_array_iff_odd",
+    "FwzK4WalshCocycleBarrier.walsh_row_orthogonality",
+    "FwzK4WalshCocycleBarrier.walsh_box_discrepancy_and_half_density",
+    "FwzK4WalshCocycleBarrier.ballast_active_shrinkage_and_gamma_decay",
+    "FwzK4WalshCocycleBarrier.ballast_countK4_exact_and_dense"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
