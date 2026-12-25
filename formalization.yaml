@@ -2,9 +2,30 @@
 version: "v0.4"
 
 project:
-  name: "Walsh Cocycle Discrepancy, Orthogonal-Array Parity, and Ballast K_4 Barriers for Iterative Graph Blowups"
+  name: "Antipodal Walsh 3-Box Discrepancy, Extremal Equality Classification, Orthogonal-Array Parity, and Iterative K_4 Blowup Extraction Barriers"
   description: >-
-    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) of structural obstructions separating 3-clique from 4-clique iterative blowup extraction (in the setting of Fox, Wigderson, and Zhou, arXiv:2605.23301): (1) linear 4-constraint orthogonal-array parity over ZMod t (OA t iff Odd t, so OA 3 holds while OA 4 fails); (2) exact Walsh row-orthogonality on V_k = Bool x (ZMod 2)^k; (3) Parseval 3-box discrepancy bound (2*e(X,Y,Z) - |X||Y||Z|)^2 <= |V_k||X||Y||Z|(|Y|+|Z|) with global edge density 1/2; (4) common-neighborhood ballast shrinkage |S|*|active(S)| <= |U_k| forcing triangle-density decay <= (|S|+1)^(-3) as fourth-part vertices accumulate; and (5) exact global K_4 count 64 * countK4(k) = |V_k|^4 + 6|V_k|^3 >= |V_k|^4.
+    Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide)
+    of algebraic, spectral, and operational barriers separating 3-clique from 4-clique iterative
+    one-vertex-at-a-time graph blowup extraction (in the setting of Fox, Wigderson, and Zhou,
+    arXiv:2605.23301):
+    (1) Antipodal Fourier-Parseval Walsh 3-box discrepancy bound
+    disc(X,Y,Z)^2 <= 2^k |X| (|Z|^2 nu(Y) + |Y|^2 nu(Z)) <= 2^k |X||Y||Z|(|Y|+|Z|) with sharp
+    global constant 1/2 attained on non-empty monochromatic boxes and exact three-condition
+    Cauchy-Parseval extremal rectangle equality classification;
+    (2) General linear 4-constraint orthogonal-array parity characterization over ZMod t
+    (existence of pairwise-Latin linear projections x, y, a x + b y, c x + d y iff Odd t, so OA 3
+    holds while OA 4 is impossible);
+    (3) Ballast 4-clique construction combining uniform >= 1/64 global K_4 density
+    (64 * countK4(k) = |V_k|^4 + 6 |V_k|^3 >= |V_k|^4) with active-fiber shrinkage
+    |S| * |active(S)| <= 2^k and cubic common-neighborhood induced triangle-density collapse
+    ballastGamma(S) <= (|S| + 1)^(-3); and
+    (4) Operational iterative one-vertex-at-a-time K_4 blowup extraction barrier (Picks k t S):
+    any stepwise fourth-part selector maintaining common-neighborhood triangle density >= gamma > 0
+    halts within (t + 1)^3 <= 1 / gamma steps (O(gamma^(-1/3)) stoppage independent of |V_k| = 2^(k+1)),
+    while inside the Walsh tripartite phase hypergraph every monochromatic box X x Y x Z obeys
+    |X||Y||Z| <= 2^k (|Y| + |Z|) (capping balanced t x t x t monochromatic blowups at the
+    square-root barrier t^2 <= 2^(k+1) = |V_k|, and (1/2 + eps)-dense boxes at
+    (2*eps)^2 |X||Y||Z| <= 2^k (|Y| + |Z|)).
   authors:
     - "Aleksei Voskresenskii"
   license: "Apache-2.0"
@@ -16,17 +37,19 @@ classification:
   msc2020: ['05C35', '05D10', '05B15']
 
 sources:
-  - title: "Walsh Cocycle Discrepancy, Orthogonal-Array Parity Obstructions, and Ballast K_4 Barriers in Iterative Graph Blowups"
+  - title: "Antipodal Walsh Cocycle Discrepancy, Extremal Box Classification, Orthogonal-Array Parity, and Iterative K_4 Blowup Extraction Barriers"
     authors:
       - "Aleksei Voskresenskii"
     type: "original-proof"
     relationship: "other"
     author_endorsement: "participated"
     note: >-
-      Original formalization of algebraic and spectral barriers separating K_3 from K_4 in
-      iterative one-vertex-at-a-time graph blowup extraction: ZMod t orthogonal-array parity,
-      Walsh 3-box discrepancy, and dense K_4 ballast constructions whose common-neighborhood
-      triangle density decays as (|S|+1)^(-3).
+      Original machine-checked theorems establishing antipodal Walsh 3-box discrepancy and its
+      exact Cauchy-Parseval equality classification, general linear 4-constraint ZMod t
+      orthogonal-array parity, dense >= 1/64 K_4 ballast constructions with (|S|+1)^(-3)
+      common-neighborhood triangle collapse, and the resulting O(gamma^(-1/3)) fourth-part and
+      sqrt(|V_k|) balanced monochromatic barriers for iterative one-vertex-at-a-time K_4 blowup
+      extraction.
   - title: "Finding blowups one vertex at a time"
     authors:
       - "Jacob Fox"
@@ -36,17 +59,20 @@ sources:
     type: "paper"
     location: "arXiv:2605.23301 [math.CO], May 2026"
     relationship: "background"
-    note: "Introduces iterative vertex-by-vertex blowup extraction and discusses 4-clique barriers."
-    author_endorsement: "not-contacted" 
+    note: "Introduces iterative one-vertex-at-a-time graph blowup extraction and motivates structural barriers for 4-clique blowups."
+    author_endorsement: "not-contacted"
 
 related_formalizations:
   - id: "https://github.com/patators-commits/nikiforov-blowup-one-third"
     relationship: "other"
-    note: "Complements the positive gamma^(1/3+o(1)) 3-vertex blowup bound by formalizing the K_4 Walsh/ballast barrier." 
+    note: "Complements the positive 3-vertex blowup formalization by proving algebraic, spectral, and operational iterative extraction barriers for K_4."
 
 status:
   scope: >-
-    Unconditionally proves all five advertised theorems in Challenge.lean (along with K^6 palette pigeonhole reductions, 2-cocycle coboundary characterization, finite-field pair-uniform tetrahedral complexes, and K_3 -> K_4 lifting interfaces in Core.lean) using zero sorry and only standard Lean axioms.
+    Complete sorry-free formalization of all four flagship theorems in Challenge.lean (together
+    with K^6 palette pigeonhole reductions, 2-cocycle coboundary characterizations, and
+    finite-field tetrahedral complexes in FwzK4WalshCocycleBarrier.Core) using zero sorry, zero
+    native_decide, and only standard Lean axioms [propext, Classical.choice, Quot.sound].
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -63,18 +89,18 @@ automation:
         - "gemini-4-carbon"
       framework: "Cross-Architecture Adversarial Falsification & Quantifier Audit Protocol + Google Antigravity"
       tool_setup: >-
-        Adversarial multi-model mathematical proof synthesis, automated rational/exact
-        counterexample falsification suite, quantifier court auditing, and complete
-        Lean 4.37.1 + Mathlib v4.37.1 formalization verified via lake comparator
-        (Lean kernel, con-ron, and NanoDa) with zero sorry and zero native_decide.
+        Adversarial multi-model mathematical proof synthesis, exhaustive exact integer
+        counterexample and extremal-multiplicity regression (0 <= k <= 4), quantifier court
+        auditing, and complete Lean 4.37.1 + Mathlib v4.37.1 formalization verified via lake
+        comparator (Lean kernel, con-ron, and NanoDa) with zero sorry and zero native_decide.
       cost:
         wall_time: "1 day"
         spend_usd: "subscription-based"
         hardware: "Linux 12-thread verification node + local Windows workstation"
       prompting_notes: >-
-        Independent cross-architecture rounds audited candidate theorems against exact
-        counterexamples before pinning statement quantifiers and synthesizing complete
-        sorry-free Lean 4 proofs.
+        Independent cross-architecture rounds audited antipodal boundary weights, general linear
+        Latin projections, and iterative extraction predicates before synthesizing sorry-free
+        Lean 4 proofs.
   spend_usd: "subscription-based"
   notes: >-
     Research directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704),
@@ -88,40 +114,34 @@ review:
   status: "self-assessed"
   reviewers: []
   notes: >-
-    Self-assessed prior to submission under the author's direction: audited every
-    definition and theorem signature in Challenge.lean for non-vacuity and exact
-    quantifier alignment against the cited mathematical sources, verified absence of
-    sorry, native_decide, or custom axioms across all proof modules, and checked
-    definitional compatibility of Challenge.lean and Solution.lean via lake comparator.
+    Human author self-assessment by Aleksei Voskresenskii: audited all definitions, quantifiers,
+    extremal witnesses, and iterative extraction bounds in Challenge.lean for non-vacuity and
+    exact scope alignment, verified zero sorry, zero native_decide, and standard axioms only, and
+    confirmed Challenge-Solution compatibility via lake comparator.
 
 alignment:
   namespace: "FwzK4WalshCocycleBarrier"
   statements:
-    - source: "Orthogonal-array parity characterization OA t iff Odd t"
-      lean: "FwzK4WalshCocycleBarrier.orthogonal_array_iff_odd"
+    - source: "Antipodal Walsh 3-box Parseval discrepancy, sharp 1/2 constant, and exact extremal rectangle equality characterization"
+      lean: "FwzK4WalshCocycleBarrier.walsh_antipodal_box_discrepancy_and_extremal_equality"
       module: "Solution"
       status: "proved"
-      note: "Proves OA t <-> Odd t for all t > 0, with OA 3 and not OA 4."
-    - source: "Walsh row-orthogonality on Bool x (ZMod 2)^k"
-      lean: "FwzK4WalshCocycleBarrier.walsh_row_orthogonality"
+      note: "Proves BoxBound X Y Z with antipodal nu-refinement, Sharp k attainment on monochromatic boxes, and Extremal X Y Z equality iff."
+    - source: "General 4-column linear orthogonal-array parity obstruction over ZMod t"
+      lean: "FwzK4WalshCocycleBarrier.orthogonal_array_parity_obstruction"
       module: "Solution"
       status: "proved"
-      note: "Proves zero row sum and exact |V_k| Kronecker orthogonality."
-    - source: "Walsh 3-box Parseval discrepancy and global 1/2 density"
-      lean: "FwzK4WalshCocycleBarrier.walsh_box_discrepancy_and_half_density"
+      note: "Proves OA t <-> Odd t for all t > 0 over arbitrary linear Latin pairs (a,b) and (c,d), with OA 3 and not OA 4."
+    - source: "Exact >= 1/64 global K_4 ballast count vs. cubic common-neighborhood triangle-density collapse"
+      lean: "FwzK4WalshCocycleBarrier.ballast_dense_K4_vs_common_neighborhood_collapse"
       module: "Solution"
       status: "proved"
-      note: "Proves 3-box discrepancy bound and 2 * edges(univ,univ,univ) = |V_k|^3."
-    - source: "Ballast active-fiber shrinkage and (|S|+1)^(-3) triangle decay"
-      lean: "FwzK4WalshCocycleBarrier.ballast_active_shrinkage_and_gamma_decay"
+      note: "Proves 64 * countK4(k) = |V_k|^4 + 6|V_k|^3 >= |V_k|^4 alongside |S|*|active(S)| <= 2^k and ballastGamma(S) <= 1/(|S|+1)^3."
+    - source: "Operational iterative one-vertex-at-a-time K_4 blowup extraction stopping and square-root monochromatic box barriers"
+      lean: "FwzK4WalshCocycleBarrier.iterative_one_vertex_blowup_extraction_barrier"
       module: "Solution"
       status: "proved"
-      note: "Proves |S|*|active S| <= |U_k| and ballastGamma(S) <= (|S|+1)^(-3)."
-    - source: "Exact 1/64 dense K_4 fiber count"
-      lean: "FwzK4WalshCocycleBarrier.ballast_countK4_exact_and_dense"
-      module: "Solution"
-      status: "proved"
-      note: "Proves 64 * countK4(k) = |V_k|^4 + 6|V_k|^3 >= |V_k|^4."
+      note: "Proves (t + 1)^3 <= 1 / gamma stopping bound for every t-step fourth-part selection Picks k t S with ballastGamma >= gamma > 0, t^2 <= 2^(k+1) = |V_k| balanced monochromatic blowup cap, and (2*eps)^2 * vol <= 2^k * (|Y| + |Z|) for (1/2 + eps)-dense boxes."
 
 acknowledgements: >-
   Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry maintainers.

@@ -1,9 +1,9 @@
-# Walsh Cocycle Discrepancy, Orthogonal-Array Parity, and Ballast $K_4$ Barriers for Iterative Graph Blowups
+# Antipodal Walsh `3`-Box Discrepancy, Extremal Equality Classification, Orthogonal-Array Parity, and Iterative $K_4$ Blowup Extraction Barriers
 
 [![ORCID 0009-0001-8385-9704](https://img.shields.io/badge/ORCID-0009--0001--8385--9704-a6ce39)](https://orcid.org/0009-0001-8385-9704)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 
-Unconditional **Lean 4.37.1 + Mathlib v4.37.1** formalization of algebraic and spectral $K_4$ barriers in iterative graph-blowup extraction (`arXiv:2605.23301`): `ZMod t` orthogonal-array parity (`OA 3` vs. `¬ OA 4`), Walsh `3`-box discrepancy, and dense `≥ 1/64` $K_4$ ballast constructions with `(|S| + 1)^{{-3}}` common-neighborhood triangle decay.
+Unconditional **Lean 4.37.1 + Mathlib v4.37.1** (`0 sorry`, `0 native_decide`) formalization of algebraic, spectral, and operational barriers separating $K_3$ from $K_4$ in iterative one-vertex-at-a-time graph blowup extraction (in the setting of Fox, Wigderson, and Zhou, `arXiv:2605.23301`).
 
 - **Author:** Aleksei Voskresenskii ([ORCID `0009-0001-8385-9704`](https://orcid.org/0009-0001-8385-9704))
 - **Toolchain:** `leanprover/lean4:v4.37.1` + `mathlib4` `v4.37.1`
@@ -13,25 +13,12 @@ Unconditional **Lean 4.37.1 + Mathlib v4.37.1** formalization of algebraic and s
 
 ---
 
-## Advertised Theorems (`Challenge.lean` / `Solution.lean`)
+## Main Formalized Theorems (`Challenge.lean` / `Solution.lean`)
 
-1. **`FwzK4WalshCocycleBarrier.orthogonal_array_iff_odd`** — `OA t ↔ Odd t` (`OA 3` and `¬ OA 4`).
-2. **`FwzK4WalshCocycleBarrier.walsh_row_orthogonality`** — exact Walsh row-orthogonality on `Bool × (ZMod 2)^k`.
-3. **`FwzK4WalshCocycleBarrier.walsh_box_discrepancy_and_half_density`** — `3`-box Parseval discrepancy and global `1/2` density.
-4. **`FwzK4WalshCocycleBarrier.ballast_active_shrinkage_and_gamma_decay`** — `|S| · |active S| ≤ |U_k|` and `ballastGamma S ≤ (|S|+1)^{{-3}}`.
-5. **`FwzK4WalshCocycleBarrier.ballast_countK4_exact_and_dense`** — `64 · countK4 k = |V_k|^4 + 6|V_k|^3 ≥ |V_k|^4`.
-
----
-
-## Repository Structure
-
-- `Challenge.lean` — standalone human-auditable statement surface importing only `Mathlib`.
-- `Solution.lean` — exports all proved theorems matching `Challenge.lean` and `comparator.json`.
-- `FwzK4WalshCocycleBarrier/Defs.lean` — shared transparent definitions matching `Challenge.lean` definitionally.
-- `FwzK4WalshCocycleBarrier/Core.lean` — complete machine-checked proof development (`0 sorry`, `0 native_decide`).
-- `FwzK4WalshCocycleBarrier.lean` — top-level bridge connecting `FwzK4WalshCocycleBarrier/Core.lean` to the `Challenge.lean` surface.
-- `comparator.json` — `lake comparator` verification contract.
-- `formalization.yaml` — Palomar `v0.4` formalization metadata.
+1. **`FwzK4WalshCocycleBarrier.walsh_antipodal_box_discrepancy_and_extremal_equality`** — Proves the antipodal Fourier–Parseval Walsh `3`-box discrepancy bound `disc(X,Y,Z)^2 ≤ 2^k |X| (|Z|^2 ν(Y) + |Y|^2 ν(Z)) ≤ 2^k |X||Y||Z|(|Y|+|Z|)`, establishes sharpness of the global constant `1/2` on non-empty monochromatic boxes (`Sharp k`), and characterizes exact equality (`Extremal X Y Z`) via simultaneous Cauchy–Parseval saturation and equal signed sums across both half-rectangles.
+2. **`FwzK4WalshCocycleBarrier.orthogonal_array_parity_obstruction`** — Proves over `ZMod t` (`t > 0`) that a general `4`-column linear orthogonal array `OA t` (`x, y, a x + b y, c x + d y` with pairwise Latin projections) exists **if and only if** `t` is odd (`OA 3` holds, `¬ OA 4`).
+3. **`FwzK4WalshCocycleBarrier.ballast_dense_K4_vs_common_neighborhood_collapse`** — Proves in the ballast $K_4$ construction on `V k` (`|V k| = 2^{k+1}`) that `64 · countK4 k = |V k|^4 + 6 |V k|^3 ≥ |V k|^4` (uniform `≥ 1/64` global $K_4$ density), while for every fourth-part vertex set `S ⊆ V k`, common-neighborhood active fibers satisfy `|S| · |active S| ≤ 2^k` and induced common-neighborhood triangle density decays cubically as `ballastGamma S ≤ 1 / (|S| + 1)^3`.
+4. **`FwzK4WalshCocycleBarrier.iterative_one_vertex_blowup_extraction_barrier`** — Links common-neighborhood decay and Walsh `3`-box discrepancy directly to iterative one-vertex-at-a-time blowup extraction (`Picks k t S`): (i) any stepwise fourth-part selector requiring common-neighborhood triangle density `ballastGamma S ≥ γ > 0` halts within `(t + 1)^3 ≤ 1 / γ` steps (`O(γ^{-1/3})` stoppage independent of `|V k| = 2^{k+1}`), and (ii) in the Walsh tripartite phase hypergraph, every monochromatic box `Mono X Y Z` satisfies `|X||Y||Z| ≤ 2^k (|Y| + |Z|)` (capping balanced `t × t × t` monochromatic blowups at `t^2 ≤ 2^{k+1} = |V k|`), while every `(1/2 + ε)`-dense box (`ε > 0`) satisfies `(2ε)^2 |X||Y||Z| ≤ 2^k (|Y| + |Z|)`.
 
 ---
 
