@@ -2,30 +2,32 @@
 version: "v0.4"
 
 project:
-  name: "Antipodal Walsh 3-Box Discrepancy, Extremal Equality Classification, Orthogonal-Array Parity, and Iterative K_4 Blowup Extraction Barriers"
+  name: "Extremal Subspace Classification of Walsh Discrepancy, Sharp 2^(k/2) K_4-Blowup Ceilings on Regular Walsh Graphs, and Clean-Subset Obstructions to Iterative K_3 -> K_4 Blowup Extraction"
   description: >-
     Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide)
-    of algebraic, spectral, and operational barriers separating 3-clique from 4-clique iterative
-    one-vertex-at-a-time graph blowup extraction (in the setting of Fox, Wigderson, and Zhou,
-    arXiv:2605.23301):
-    (1) Antipodal Fourier-Parseval Walsh 3-box discrepancy bound
-    disc(X,Y,Z)^2 <= 2^k |X| (|Z|^2 nu(Y) + |Y|^2 nu(Z)) <= 2^k |X||Y||Z|(|Y|+|Z|) with sharp
-    global constant 1/2 attained on non-empty monochromatic boxes and exact three-condition
-    Cauchy-Parseval extremal rectangle equality classification;
-    (2) General linear 4-constraint orthogonal-array parity characterization over ZMod t
-    (existence of pairwise-Latin linear projections x, y, a x + b y, c x + d y iff Odd t, so OA 3
-    holds while OA 4 is impossible);
-    (3) Ballast 4-clique construction combining uniform >= 1/64 global K_4 density
-    (64 * countK4(k) = |V_k|^4 + 6 |V_k|^3 >= |V_k|^4) with active-fiber shrinkage
-    |S| * |active(S)| <= 2^k and cubic common-neighborhood induced triangle-density collapse
-    ballastGamma(S) <= (|S| + 1)^(-3); and
-    (4) Operational iterative one-vertex-at-a-time K_4 blowup extraction barrier (Picks k t S):
-    any stepwise fourth-part selector maintaining common-neighborhood triangle density >= gamma > 0
-    halts within (t + 1)^3 <= 1 / gamma steps (O(gamma^(-1/3)) stoppage independent of |V_k| = 2^(k+1)),
-    while inside the Walsh tripartite phase hypergraph every monochromatic box X x Y x Z obeys
-    |X||Y||Z| <= 2^k (|Y| + |Z|) (capping balanced t x t x t monochromatic blowups at the
-    square-root barrier t^2 <= 2^(k+1) = |V_k|, and (1/2 + eps)-dense boxes at
-    (2*eps)^2 |X||Y||Z| <= 2^k (|Y| + |Z|)).
+    establishing spectral, extremal, and graph-theoretic barriers separating 3-clique from
+    4-clique iterative one-vertex-at-a-time blowup extraction (in the setting of Fox, Wigderson,
+    and Zhou, arXiv:2605.23301):
+    (1) Explicit subspace and antipodal-fiber structural classification of extremizing Walsh
+    2-boxes and 3-boxes: proves walshBoxSum(A,B)^2 <= |A||B| 2^k with equality for non-empty A, B
+    iff IsSubspace A and B = perp A, together with symmetric 3-box discrepancy
+    triadDisc(X,Y,Z)^2 <= |X||Y||Z| min(|X|,|Y|,|Z|) 2^k, sharpness witnesses, and complete
+    extremizer classification (antipodal purity of all three factors, convolution-fiber energy
+    saturation, and row-indicator proportionality);
+    (2) Regular K_4-dense Walsh 2-graphs (walshAdj on V_k, |V_k| = 2^(k+1), uniform degree 2^k):
+    proves exact 4-clique count 64 * |K4Set(k)| = |V_k|^4 + 3 * 2^(3k+4) (> 1/64 global K_4
+    density), proves the exact two-sided K_4[t] blowup ceiling t <= 2^(k/2) (2 t^2 <= |V_k|)
+    across all 4-partite blowups with constructive attainment by an isotropic 2^(k/2)-clique
+    blowup L x L x L x L, and proves 2|S||commonNbr(S)| <= |V_k| and 8|S|^3|commonK3Set(S)| <= |V_k|^3
+    seed-neighborhood collapse under one-vertex-at-a-time selection; and
+    (3) Formal K_3 -> K_4 clean-subset lifting reduction (TriangleOracle and CleanSubsetSelection
+    imply Complete4 K_4[t]) paired with unconditional clean-subset extraction failure on
+    BallastGraph4(k) (64 * countK4(k) = |V_k|^4 + 6|V_k|^3 >= |V_k|^4): although total common
+    neighborhoods never shrink below half the graph (|V_k| <= 2|common(S)|), every triple of
+    cleaned subsets X, Y, Z inside S's common neighborhood obeys
+    8|S|^3 TriCount(X,Y,Z) <= |V_k|^3, making CleanSubsetSelection(BallastGraph4 k, gamma_0, M_0, t)
+    impossible for every linear subset floor M_0 >= alpha |V_k| (alpha > 0, gamma_0 > 0) whenever
+    8 alpha^3 gamma_0 t^3 > 1 across all k.
   authors:
     - "Aleksei Voskresenskii"
   license: "Apache-2.0"
@@ -34,22 +36,23 @@ project:
 
 classification:
   arxiv: ['math.CO', 'cs.DM']
-  msc2020: ['05C35', '05D10', '05B15']
+  msc2020: ['05C35', '05D10', '05C50']
 
 sources:
-  - title: "Antipodal Walsh Cocycle Discrepancy, Extremal Box Classification, Orthogonal-Array Parity, and Iterative K_4 Blowup Extraction Barriers"
+  - title: "Extremal Subspace Structure of Walsh Discrepancy, Sharp 2^(k/2) K_4-Blowup Ceilings on Regular Walsh Graphs, and Clean-Subset Obstructions to Iterative K_3 -> K_4 Blowup Extraction"
     authors:
       - "Aleksei Voskresenskii"
     type: "original-proof"
     relationship: "other"
     author_endorsement: "participated"
     note: >-
-      Original machine-checked theorems establishing antipodal Walsh 3-box discrepancy and its
-      exact Cauchy-Parseval equality classification, general linear 4-constraint ZMod t
-      orthogonal-array parity, dense >= 1/64 K_4 ballast constructions with (|S|+1)^(-3)
-      common-neighborhood triangle collapse, and the resulting O(gamma^(-1/3)) fourth-part and
-      sqrt(|V_k|) balanced monochromatic barriers for iterative one-vertex-at-a-time K_4 blowup
-      extraction.
+      Original machine-checked theorems proving the subspace/orthogonal-complement classification
+      of Walsh 2-box extremizers and antipodal-fiber classification of symmetric Walsh 3-box
+      extremizers, exact 4-clique counts and sharp two-sided 2^(k/2) K_4-blowup ceilings (with
+      isotropic attainment and seed-neighborhood collapse) on 2^k-regular Walsh 2-graphs, and the
+      formal K_3 -> K_4 clean-subset lifting reduction paired with unconditional clean-subset
+      impossibility on K_4-dense ballast 4-partite graphs whose total common neighborhoods remain
+      of size >= |V_k|/2.
   - title: "Finding blowups one vertex at a time"
     authors:
       - "Jacob Fox"
@@ -59,20 +62,20 @@ sources:
     type: "paper"
     location: "arXiv:2605.23301 [math.CO], May 2026"
     relationship: "background"
-    note: "Introduces iterative one-vertex-at-a-time graph blowup extraction and motivates structural barriers for 4-clique blowups."
+    note: "Introduces iterative one-vertex-at-a-time graph blowup extraction and motivates structural obstructions to lifting K_3 extraction to K_4."
     author_endorsement: "not-contacted"
 
 related_formalizations:
-  - id: "https://github.com/patators-commits/nikiforov-blowup-one-third"
+  - id: "https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000074&version=1"
     relationship: "other"
-    note: "Complements the positive 3-vertex blowup formalization by proving algebraic, spectral, and operational iterative extraction barriers for K_4."
+    note: "Companion formalization of the positive 1/3 threshold for triangle blowups (Nikiforov / Fox-Wigderson-Zhou), complemented here by K_4 extraction obstructions."
 
 status:
   scope: >-
-    Complete sorry-free formalization of all four flagship theorems in Challenge.lean (together
-    with K^6 palette pigeonhole reductions, 2-cocycle coboundary characterizations, and
-    finite-field tetrahedral complexes in FwzK4WalshCocycleBarrier.Core) using zero sorry, zero
-    native_decide, and only standard Lean axioms [propext, Classical.choice, Quot.sound].
+    Complete sorry-free formalization of all three flagship theorems in Challenge.lean (together
+    with auxiliary palette reductions and tetrahedral complexes in FwzK4WalshCocycleBarrier.Core)
+    using zero sorry, zero native_decide, and only standard Lean axioms [propext, Classical.choice,
+    Quot.sound].
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -89,18 +92,19 @@ automation:
         - "gemini-4-carbon"
       framework: "Cross-Architecture Adversarial Falsification & Quantifier Audit Protocol + Google Antigravity"
       tool_setup: >-
-        Adversarial multi-model mathematical proof synthesis, exhaustive exact integer
-        counterexample and extremal-multiplicity regression (0 <= k <= 4), quantifier court
-        auditing, and complete Lean 4.37.1 + Mathlib v4.37.1 formalization verified via lake
+        Adversarial multi-model mathematical proof synthesis, exhaustive exact integer verification
+        across all 2.81e14 triples (k <= 3) and regular Walsh / ballast blowups (k <= 7), quantifier
+        court auditing, and complete Lean 4.37.1 + Mathlib v4.37.1 formalization verified via lake
         comparator (Lean kernel, con-ron, and NanoDa) with zero sorry and zero native_decide.
       cost:
         wall_time: "1 day"
         spend_usd: "subscription-based"
         hardware: "Linux 12-thread verification node + local Windows workstation"
       prompting_notes: >-
-        Independent cross-architecture rounds audited antipodal boundary weights, general linear
-        Latin projections, and iterative extraction predicates before synthesizing sorry-free
-        Lean 4 proofs.
+        Cross-architecture adversarial rounds proved the subspace/perp characterization of Walsh
+        extremizers, constructed the isotropic 2^(k/2) blowup matching the biclique duality upper
+        bound on 2^k-regular Walsh 2-graphs, and established the clean-subset K_3 -> K_4 lifting
+        obstruction on ballast 4-partite graphs.
   spend_usd: "subscription-based"
   notes: >-
     Research directed and audited by Aleksei Voskresenskii (ORCID 0009-0001-8385-9704),
@@ -115,33 +119,28 @@ review:
   reviewers: []
   notes: >-
     Human author self-assessment by Aleksei Voskresenskii: audited all definitions, quantifiers,
-    extremal witnesses, and iterative extraction bounds in Challenge.lean for non-vacuity and
-    exact scope alignment, verified zero sorry, zero native_decide, and standard axioms only, and
-    confirmed Challenge-Solution compatibility via lake comparator.
+    subspace extremizer characterizations, regular Walsh 2-graph blowup bounds, and clean-subset
+    K_3 -> K_4 lifting obstructions in Challenge.lean, verified zero sorry, zero native_decide,
+    and standard axioms only, and confirmed Challenge-Solution compatibility via lake comparator.
 
 alignment:
   namespace: "FwzK4WalshCocycleBarrier"
   statements:
-    - source: "Antipodal Walsh 3-box Parseval discrepancy, sharp 1/2 constant, and exact extremal rectangle equality characterization"
-      lean: "FwzK4WalshCocycleBarrier.walsh_antipodal_box_discrepancy_and_extremal_equality"
+    - source: "Explicit F_2-subspace / orthogonal-complement classification of Walsh 2-box extremizers and antipodal-purity classification of symmetric Walsh 3-box extremizers"
+      lean: "FwzK4WalshCocycleBarrier.walsh_subspace_and_antipodal_3box_extremizer_classification"
       module: "Solution"
       status: "proved"
-      note: "Proves BoxBound X Y Z with antipodal nu-refinement, Sharp k attainment on monochromatic boxes, and Extremal X Y Z equality iff."
-    - source: "General 4-column linear orthogonal-array parity obstruction over ZMod t"
-      lean: "FwzK4WalshCocycleBarrier.orthogonal_array_parity_obstruction"
+      note: "Proves walshBoxSum(A,B)^2 <= |A||B| 2^k with equality iff IsSubspace A and B = perp A, and triadDisc(X,Y,Z)^2 <= |X||Y||Z| min(|X|,|Y|,|Z|) 2^k with exact antipodal-purity and convolution-fiber saturation classification."
+    - source: "Regular K_4-dense Walsh 2-graphs: exact K_4 count, sharp two-sided 2^(k/2) K_4-blowup ceiling, and one-vertex seed-neighborhood collapse"
+      lean: "FwzK4WalshCocycleBarrier.walsh_regular_graph_dense_K4_and_sharp_sqrt_blowup_ceiling"
       module: "Solution"
       status: "proved"
-      note: "Proves OA t <-> Odd t for all t > 0 over arbitrary linear Latin pairs (a,b) and (c,d), with OA 3 and not OA 4."
-    - source: "Exact >= 1/64 global K_4 ballast count vs. cubic common-neighborhood triangle-density collapse"
-      lean: "FwzK4WalshCocycleBarrier.ballast_dense_K4_vs_common_neighborhood_collapse"
+      note: "Proves 2^k-regularity, 64*|K4Set(k)| = |V_k|^4 + 3*2^(3k+4), sharp t <= 2^(k/2) ceiling on all K_4[t] blowups with isotropic attainment, and 2|S||commonNbr(S)| <= |V_k| seed-neighborhood shrinkage."
+    - source: "Formal K_3 -> K_4 clean-subset lifting reduction and unconditional clean-subset impossibility on K_4-dense ballast 4-partite graphs"
+      lean: "FwzK4WalshCocycleBarrier.ballast_clean_subset_k3_to_k4_lifting_obstruction"
       module: "Solution"
       status: "proved"
-      note: "Proves 64 * countK4(k) = |V_k|^4 + 6|V_k|^3 >= |V_k|^4 alongside |S|*|active(S)| <= 2^k and ballastGamma(S) <= 1/(|S|+1)^3."
-    - source: "Operational iterative one-vertex-at-a-time K_4 blowup extraction stopping and square-root monochromatic box barriers"
-      lean: "FwzK4WalshCocycleBarrier.iterative_one_vertex_blowup_extraction_barrier"
-      module: "Solution"
-      status: "proved"
-      note: "Proves (t + 1)^3 <= 1 / gamma stopping bound for every t-step fourth-part selection Picks k t S with ballastGamma >= gamma > 0, t^2 <= 2^(k+1) = |V_k| balanced monochromatic blowup cap, and (2*eps)^2 * vol <= 2^k * (|Y| + |Z|) for (1/2 + eps)-dense boxes."
+      note: "Proves TriangleOracle and CleanSubsetSelection imply Complete4 K_4[t], while on BallastGraph4(k) (|V_k| <= 2|common(S)|, >= 1/64 K_4 density) every cleaned triple obeys 8|S|^3 TriCount <= |V_k|^3, refuting CleanSubsetSelection whenever 8 alpha^3 gamma_0 t^3 > 1."
 
 acknowledgements: >-
   Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar Registry maintainers.

@@ -2,10 +2,9 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "FwzK4WalshCocycleBarrier.walsh_antipodal_box_discrepancy_and_extremal_equality",
-    "FwzK4WalshCocycleBarrier.orthogonal_array_parity_obstruction",
-    "FwzK4WalshCocycleBarrier.ballast_dense_K4_vs_common_neighborhood_collapse",
-    "FwzK4WalshCocycleBarrier.iterative_one_vertex_blowup_extraction_barrier"
+    "FwzK4WalshCocycleBarrier.walsh_subspace_and_antipodal_3box_extremizer_classification",
+    "FwzK4WalshCocycleBarrier.walsh_regular_graph_dense_K4_and_sharp_sqrt_blowup_ceiling",
+    "FwzK4WalshCocycleBarrier.ballast_clean_subset_k3_to_k4_lifting_obstruction"
   ],
   "definition_names": [],
   "permitted_axioms": [
