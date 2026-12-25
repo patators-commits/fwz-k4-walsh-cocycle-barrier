@@ -1,0 +1,36 @@
+{
+  "title": "Extremal Subspace Classification of Walsh Discrepancy, Sharp 2^(k/2) K_4-Blowup Ceilings on Regular Walsh Graphs, and Clean-Subset Obstructions to Iterative K_3 -> K_4 Blowup Extraction",
+  "upload_type": "software",
+  "description": "<p>Unconditional Lean 4.37.1 + Mathlib v4.37.1 formalization (zero sorry, zero native_decide) establishing spectral, extremal, and graph-theoretic barriers separating 3-clique from 4-clique iterative one-vertex-at-a-time blowup extraction (in the setting of Fox, Wigderson, and Zhou, arXiv:2605.23301): (1) Explicit subspace and antipodal-fiber structural classification of extremizing Walsh 2-boxes and 3-boxes: proves walshBoxSum(A,B)^2 &lt;= |A||B| 2^k with equality for non-empty A, B iff IsSubspace A and B = perp A, together with symmetric 3-box discrepancy triadDisc(X,Y,Z)^2 &lt;= |X||Y||Z| min(|X|,|Y|,|Z|) 2^k, sharpness witnesses, and complete extremizer classification (antipodal purity of all three factors, convolution-fiber energy saturation, and row-indicator proportionality); (2) Regular K_4-dense Walsh 2-graphs (walshAdj on V_k, |V_k| = 2^(k+1), uniform degree 2^k): proves exact 4-clique count 64 * |K4Set(k)| = |V_k|^4 + 3 * 2^(3k+4) (&gt; 1/64 global K_4 density), proves the exact two-sided K_4[t] blowup ceiling t &lt;= 2^(k/2) (2 t^2 &lt;= |V_k|) across all 4-partite blowups with constructive attainment by an isotropic 2^(k/2)-clique blowup L x L x L x L, and proves 2|S||commonNbr(S)| &lt;= |V_k| and 8|S|^3|commonK3Set(S)| &lt;= |V_k|^3 seed-neighborhood collapse under one-vertex-at-a-time selection; and (3) Formal K_3 -&gt; K_4 clean-subset lifting reduction (TriangleOracle and CleanSubsetSelection imply Complete4 K_4[t]) paired with unconditional clean-subset extraction failure on BallastGraph4(k) (64 * countK4(k) = |V_k|^4 + 6|V_k|^3 &gt;= |V_k|^4): although total common neighborhoods never shrink below half the graph (|V_k| &lt;= 2|common(S)|), every triple of cleaned subsets X, Y, Z inside S&#x27;s common neighborhood obeys 8|S|^3 TriCount(X,Y,Z) &lt;= |V_k|^3, making CleanSubsetSelection(BallastGraph4 k, gamma_0, M_0, t) impossible for every linear subset floor M_0 &gt;= alpha |V_k| (alpha &gt; 0, gamma_0 &gt; 0) whenever 8 alpha^3 gamma_0 t^3 &gt; 1 across all k.</p><p>Verified in Lean 4.37.1 + Mathlib v4.37.1 with zero <code>sorry</code> and zero <code>native_decide</code> across three independent Lean 4 kernels (<code>Lean v4.37.1</code>, <code>con-ron</code>, and <code>NanoDa</code>) via <code>lake comparator</code>, connected to the Action Sufficiency formal research program (<a href=\"https://doi.org/10.5281/zenodo.25601139\">doi:10.5281/zenodo.25601139</a>).</p>",
+  "creators": [
+    {
+      "name": "Voskresenskii, Aleksei",
+      "affiliation": "Independent Researcher",
+      "orcid": "0009-0001-8385-9704"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "formal verification",
+    "Action Sufficiency Theory",
+    "math.CO",
+    "cs.DM",
+    "MSC 05C35",
+    "MSC 05D10",
+    "MSC 05C50"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.25601139",
+      "relation": "references",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/patators-commits/fwz-k4-walsh-cocycle-barrier",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
