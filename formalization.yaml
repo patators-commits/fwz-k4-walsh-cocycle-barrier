@@ -178,3 +178,5 @@ alignment:
       0, gamma_0 > 0, M_0 >= alpha N, and 8 alpha^3 gamma_0 t^3 > 1.
 acknowledgements: Lean 4 (v4.37.1), Mathlib4, leanprover/comparator, and the Palomar
   Registry maintainers.
+
+# Archived on CERN Zenodo: https://doi.org/10.5281/zenodo.25873143 (Concept DOI 10.5281/zenodo.25634405)
