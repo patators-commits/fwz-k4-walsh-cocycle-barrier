@@ -197,6 +197,33 @@ def BallastGraph4 (k : ℕ) : Graph4 (V k) where
   e24 := spoke
   e34 := spoke
 
+
+/-- Projection of `X ⊆ V k` onto `U k = 𝔽_2^k`. -/
+def proj {k : ℕ} (X : Finset (V k)) : Finset (U k) := X.image Prod.snd
+
+/-- Affine coset `a ⊕ H` in `U k`. -/
+def coset {k : ℕ} (a : U k) (H : Finset (U k)) : Finset (U k) := H.image (xorVec a)
+
+/-- Even-weight linear `𝔽_2`-subspace (`H ⊆ 1^⊥`, where `⟨·,·⟩` is alternating). -/
+def IsEvenSubspace {k : ℕ} (H : Finset (U k)) : Prop :=
+  IsSubspace H ∧ ∀ t ∈ H, dot t t = false
+
+/-- `H`-invariance: `S ⊆ U k` is a disjoint union of affine cosets of `H`. -/
+def IsCosetUnion {k : ℕ} (H S : Finset (U k)) : Prop :=
+  ∀ x ∈ S, ∀ t ∈ H, xorVec x t ∈ S
+
+/-- Quadratic refinement `ψ(s ⊕ t) = ψ(s) ψ(t) χ(s, t)` of the Walsh bilinear form on `H`. -/
+def IsQuadraticCocycle {k : ℕ} (H : Finset (U k)) (ψ : U k → ℤ) : Prop :=
+  (∀ t ∈ H, ψ t = 1 ∨ ψ t = -1) ∧
+  ∀ s ∈ H, ∀ t ∈ H, ψ (xorVec s t) = ψ s * ψ t * chi s t
+
+/-- Walsh–Hadamard transform of the signed antipodal indicator `signedInd Z`. -/
+def signedWalsh {k : ℕ} (Z : Finset (V k)) (w : U k) : ℤ :=
+  ∑ u : U k, signedInd Z u * chi w u
+
+/-- Monochromatic `+1` `3`-uniform Walsh cocycle hypergraph on `V k`. -/
+def walshTri {k : ℕ} (x y z : V k) : Prop :=
+  sign x.1 * sign y.1 * sign z.1 * chi x.2 y.2 * chi y.2 z.2 * chi z.2 x.2 = 1
 end
 
 end FwzK4WalshCocycleBarrier

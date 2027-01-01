@@ -13,34 +13,28 @@ public import Mathlib.Data.Nat.Prime.Basic
 @[expose] public section
 
 /-!
-# Extremal Subspace Structure of Walsh Discrepancy, Sharp `2^(k/2)` `K_4`-Blowup Ceilings on Regular Walsh Graphs, and Clean-Subset Obstructions to Iterative `K_3 → K_4` Blowup Extraction
-
-Standalone operational formalization of algebraic, spectral, and graph-theoretic barriers separating
-`3`-clique from `4`-clique iterative one-vertex-at-a-time blowup extraction (in the setting of Fox,
-Wigderson, and Zhou, `arXiv:2605.23301`):
-1. **Explicit Subspace & Antipodal-Fiber Classification of Extremizing Walsh Boxes**:
-   proves the bipartite Walsh discrepancy bound `walshBoxSum A B ^ 2 ≤ |A| * |B| * 2^k` and
-   determines the exact structure of all non-empty extremizing pairs (`IsSubspace A ∧ B = perp A`),
-   together with the symmetric `3`-box cocycle bound
-   `triadDisc X Y Z ^ 2 ≤ |X| * |Y| * |Z| * min |X| (min |Y| |Z|) * 2^k`, sharpness witnesses, and
-   complete `3`-box extremizer characterization (`IsAntipodallyPure X, Y, Z`, convolution-fiber
-   energy saturation, and exact row-indicator proportionality);
-2. **Regular `K_4`-Dense Walsh `2`-Graphs: Exact `2^(k/2)` `K_4[t]` Blowup Ceiling & Seed Neighborhood Collapse**:
-   on the `(2^k)`-regular `2`-graph `walshAdj` on `V k` (`|V k| = 2^(k + 1)`, uniform degree `|V k|/2`),
-   proves exact `4`-clique count `64 * |K4Set k| = |V k|^4 + 3 * 2^(3k + 4) > |V k|^4` (`> 1/64`
-   global `K_4` density), proves the **exact two-sided `K_4[t]` blowup ceiling** `t ≤ 2^(k/2)`
-   (`2 * t^2 ≤ |V k|`) across all `4`-partite blowups `IsBlowup4 walshAdj A B C D` with constructive
-   attainment by an isotropic `2^(k/2)`-clique blowup `L × L × L × L`, and proves `O(1/|S|)`
-   common-neighborhood shrinkage `2 * |S| * |commonNbr S| ≤ |V k|` and `8 * |S|^3 * |commonK3Set S| ≤ |V k|^3`
-   obstructing linear neighborhood retention in one-vertex-at-a-time seed selection; and
-3. **Formal `K_3 → K_4` Reduction & Clean-Subset Extraction Obstruction on `K_4`-Dense Ballast `4`-Partite Graphs**:
-   formalizes the `K_3 → K_4` blowup reduction (`TriangleOracle ∧ CleanSubsetSelection → ∃ K_4[t]`)
-   and proves that on `BallastGraph4 k` (`64 * countK4 k = |V k|^4 + 6 |V k|^3 ≥ |V k|^4`), even
-   though total common-neighborhood size `|common S| ≥ |V k| / 2` never shrinks below half the graph,
-   **every** choice of cleaned subsets `X, Y, Z` inside `S`'s common neighborhood satisfies
-   `8 * |S|^3 * TriCount (BallastGraph4 k) X Y Z ≤ |V k|^3`, rendering `CleanSubsetSelection (BallastGraph4 k) γ₀ M₀ t`
-   **impossible** for every linear retention threshold `M₀ ≥ α * |V k|` (`α > 0, γ₀ > 0`) as soon as
-   `1 < 8 * α^3 * γ₀ * t^3` uniformly for all `k : ℕ`.
+# Walsh Signed-Support Cosets and `K_3 → K_4` Extraction Barriers
+Write `D = triadDisc X Y Z` and `N = |V k| = 2^(k+1)`.
+1. Walsh 2-box discrepancy has the exact nonempty subspace/orthogonal-complement equality case.
+   The symmetric 3-box bound is `D² ≤ |X||Y||Z| min(|X|,|Y|,|Z|) 2^k`.
+   For nonempty factors with `|Y| ≤ |Z|`, equality `D² = |X||Y|²|Z|2^k` is classified by
+   antipodal purity, even subspaces, quadratic cocycles, coset supports, and exact signed Walsh
+   proportionality with `M > 0`, `M ∣ 2^k`, and `|X|M² = |Z|2^k`.
+   Equal-size equality is classified by cosets of even `H` with `H^⊥ ⊆ H` and compatible cocycles.
+   Its positive size spectrum is: `2 ∣ k`, `s = 2^d`, `k/2 ≤ d ≤ k`, and `k = 0 ∨ d < k`.
+   Monochromatic `walshTri` boxes satisfy `t ≤ 2^(k/2)` and `t² ≤ 2^k`; for equal sizes with
+   `t² = 2^k`, an exact Lagrangian coset classification specifies the linear sign laws.
+2. `walshAdj` has `2^k` neighbors per vertex; for `k ≥ 1`,
+   `64 |K4Set k| = N^4 + 3·2^(3k+4)`. Every `IsBlowup4` with sizes at least `t` satisfies
+   `t ≤ 2^(k/2)` and `2t² ≤ N`, with attainment by `L × L × L × L`, `|L| = 2^(k/2)`.
+   Seeds satisfy `2|S||commonNbr S| ≤ N` and `8|S|³|commonK3Set S| ≤ N³`.
+3. `TriangleOracle` and `CleanSubsetSelection` imply a `Complete4` blowup with part sizes `t`.
+   Ballast graphs satisfy `64 countK4 k = N^4 + 6N³` and `N ≤ 2|common S|`.
+   Every cleaned triple satisfies `8|S|³ TriCount ≤ N³`; selection is impossible when
+   `α, γ₀ > 0`, `M₀ ≥ αN`, and `8α³γ₀t³ > 1`.
+Here `k/2` denotes natural-number division. Graph counts use ordered coordinates;
+coordinate distinctness and disjointness between parts are not required. `N` is one part's size.
+Original statements motivated by Fox–Wigderson–Zhou, arXiv:2605.23301; implementations target `Solution`.
 -/
 
 namespace FwzK4WalshCocycleBarrier
@@ -228,46 +222,118 @@ def BallastGraph4 (k : ℕ) : Graph4 (V k) where
   e24 := spoke
   e34 := spoke
 
+
+/-- Projection of `X ⊆ V k` onto `U k = 𝔽_2^k`. -/
+def proj {k : ℕ} (X : Finset (V k)) : Finset (U k) := X.image Prod.snd
+
+/-- Affine coset `a ⊕ H` in `U k`. -/
+def coset {k : ℕ} (a : U k) (H : Finset (U k)) : Finset (U k) := H.image (xorVec a)
+
+/-- Even-weight linear `𝔽_2`-subspace (`H ⊆ 1^⊥`, where `⟨·,·⟩` is alternating). -/
+def IsEvenSubspace {k : ℕ} (H : Finset (U k)) : Prop :=
+  IsSubspace H ∧ ∀ t ∈ H, dot t t = false
+
+/-- `H`-invariance: `S ⊆ U k` is a disjoint union of affine cosets of `H`. -/
+def IsCosetUnion {k : ℕ} (H S : Finset (U k)) : Prop :=
+  ∀ x ∈ S, ∀ t ∈ H, xorVec x t ∈ S
+
+/-- Quadratic refinement `ψ(s ⊕ t) = ψ(s) ψ(t) χ(s, t)` of the Walsh bilinear form on `H`. -/
+def IsQuadraticCocycle {k : ℕ} (H : Finset (U k)) (ψ : U k → ℤ) : Prop :=
+  (∀ t ∈ H, ψ t = 1 ∨ ψ t = -1) ∧
+  ∀ s ∈ H, ∀ t ∈ H, ψ (xorVec s t) = ψ s * ψ t * chi s t
+
+/-- Walsh–Hadamard transform of the signed antipodal indicator `signedInd Z`. -/
+def signedWalsh {k : ℕ} (Z : Finset (V k)) (w : U k) : ℤ :=
+  ∑ u : U k, signedInd Z u * chi w u
+
+/-- Monochromatic `+1` `3`-uniform Walsh cocycle hypergraph on `V k`. -/
+def walshTri {k : ℕ} (x y z : V k) : Prop :=
+  sign x.1 * sign y.1 * sign z.1 * chi x.2 y.2 * chi y.2 z.2 * chi z.2 x.2 = 1
 end
 
-/-- **Subspace & Antipodal-Purity Structural Classification of Extremizing Walsh `2`-Boxes and `3`-Boxes**:
-(1) for all `A, B ⊆ U k`, `walshBoxSum A B ^ 2 ≤ |A| * |B| * 2^k`, and for non-empty `A, B`,
-equality holds **if and only if** `A` is a linear `𝔽_2`-subspace (`IsSubspace A`) and `B = perp A`
-is its exact orthogonal complement; and
-(2) for all `X, Y, Z ⊆ V k`, `triadDisc X Y Z ^ 2 ≤ |X| * |Y| * |Z| * min |X| (min |Y| |Z|) * 2^k`
-(attained by non-empty antipodally pure witnesses), and for non-empty `X, Y, Z`, saturation of
-`triadDisc X Y Z ^ 2 = |X| * |Y| * |Z| * min |Y| |Z| * 2^k` holds **if and only if** `X, Y, Z` are
-all antipodally pure, convolution-fiber Parseval energy saturates
-`∑ d, convFiber Y Z d ^ 2 = |Y| * |Z| * min |Y| |Z|`, and `|X| * walshPairRow Y Z u = triadDisc X Y Z * signedInd X u`
-for every `u ∈ U k` (forcing antipodal purity of all three factors at every symmetric `3`-box extremum). -/
-theorem walsh_subspace_and_antipodal_3box_extremizer_classification (k : ℕ) :
+/-- Complete structural classification of 2-box and 3-box Walsh cocycle extremizers:
+1. Classical 2-box Walsh discrepancy bound and exact subspace classification;
+2. Universal 3-box Walsh cocycle upper bound;
+3. Complete explicit `↔` structural classification of general ordered 3-box extremizers
+   (`|Y| ≤ |Z|`) in terms of an even-weight subspace `H ⊆ 1^⊥`, a quadratic refinement `ψ` of `χ`
+   on `H`, affine coset containment `proj Y ⊆ b₀ ⊕ H`, `H`-coset-union invariance of `proj X` and
+   `proj Z`, quadratic-cocycle sign laws, and exact Walsh–Hadamard proportionality with dyadic
+   amplitude `M ∣ 2^k`;
+4. Exact symmetric equal-cardinality (`|X| = |Y| = |Z|`) classification via co-isotropic even
+   subspaces (`H^⊥ ⊆ H`) and quadratic cocycles matching `χ(a₀ ⊕ b₀ ⊕ c₀, ·)` on `H^⊥`;
+5. Exact realizable cardinality spectrum for equal-cardinality 3-box extremizers
+   (`2 ∣ k` and `s = 2^d` with `k / 2 ≤ d ≤ k`, and `d < k` when `k ≠ 0`);
+6. Sharp `2^(k/2)` ceiling and exact Lagrangian (`H^⊥ = H`) linear-character classification of
+   maximal monochromatic `walshTri` blowups. -/
+theorem walsh_subspace_and_3box_signed_support_coset_classification (k : ℕ) :
+    -- (1) Classical 2-box Walsh subspace classification
     (∀ A B : Finset (U k),
       walshBoxSum A B ^ 2 ≤ (A.card : ℤ) * B.card * 2 ^ k ∧
       (A.Nonempty → B.Nonempty →
         (walshBoxSum A B ^ 2 = (A.card : ℤ) * B.card * 2 ^ k ↔
           IsSubspace A ∧ B = perp A))) ∧
+    -- (2) Universal 3-box upper bound
     (∀ X Y Z : Finset (V k),
       triadDisc X Y Z ^ 2 ≤
         (X.card : ℤ) * Y.card * Z.card *
-          min (X.card : ℤ) (min (Y.card : ℤ) (Z.card : ℤ)) * 2 ^ k ∧
-      (X.Nonempty → Y.Nonempty → Z.Nonempty →
-        (triadDisc X Y Z ^ 2 =
-          (X.card : ℤ) * Y.card * Z.card * min (Y.card : ℤ) (Z.card : ℤ) * 2 ^ k ↔
-          IsAntipodallyPure X ∧ IsAntipodallyPure Y ∧ IsAntipodallyPure Z ∧
-          (∑ d : U k, convFiber Y Z d ^ 2 =
-            (Y.card : ℤ) * Z.card * min (Y.card : ℤ) (Z.card : ℤ)) ∧
-          (∀ u : U k, (X.card : ℤ) * walshPairRow Y Z u =
-            triadDisc X Y Z * signedInd X u))) ∧
-      (X.Nonempty → Y.Nonempty → Z.Nonempty →
-        triadDisc X Y Z ^ 2 =
-          (X.card : ℤ) * Y.card * Z.card *
-            min (X.card : ℤ) (min (Y.card : ℤ) (Z.card : ℤ)) * 2 ^ k →
-        IsAntipodallyPure X ∧ IsAntipodallyPure Y ∧ IsAntipodallyPure Z)) ∧
-    (∃ X Y Z : Finset (V k), X.Nonempty ∧ Y.Nonempty ∧ Z.Nonempty ∧
-      IsAntipodallyPure X ∧ IsAntipodallyPure Y ∧ IsAntipodallyPure Z ∧
-      triadDisc X Y Z ^ 2 =
+          min (X.card : ℤ) (min (Y.card : ℤ) (Z.card : ℤ)) * 2 ^ k) ∧
+    -- (3) Complete explicit `↔` structural classification of general ordered 3-box extremizers
+    (∀ X Y Z : Finset (V k),
+      X.Nonempty → Y.Nonempty → Z.Nonempty → Y.card ≤ Z.card →
+      (triadDisc X Y Z ^ 2 =
+        (X.card : ℤ) * Y.card * Z.card * Y.card * 2 ^ k ↔
+        IsAntipodallyPure X ∧ IsAntipodallyPure Y ∧ IsAntipodallyPure Z ∧
+        ∃ (H : Finset (U k)) (b₀ : U k) (ψ : U k → ℤ) (σ : ℤ) (M : ℕ),
+          IsEvenSubspace H ∧ IsQuadraticCocycle H ψ ∧
+          b₀ ∈ proj Y ∧ proj Y ⊆ coset b₀ H ∧
+          IsCosetUnion H (proj Z) ∧ IsCosetUnion H (proj X) ∧
+          H.card ∣ X.card ∧ H.card ∣ Z.card ∧
+          (∀ b ∈ proj Y,
+            signedInd Y b = signedInd Y b₀ * ψ (xorVec b b₀) * chi b₀ (xorVec b b₀)) ∧
+          (∀ c ∈ proj Z, ∀ t ∈ H,
+            signedInd Z (xorVec c t) = signedInd Z c * ψ t * chi c t) ∧
+          (∀ a ∈ proj X, ∀ t ∈ H,
+            signedInd X (xorVec a t) = signedInd X a * ψ t * chi a t) ∧
+          (σ = 1 ∨ σ = -1) ∧ 0 < M ∧ M ∣ 2 ^ k ∧
+          X.card * M ^ 2 = Z.card * 2 ^ k ∧
+          (∀ u : U k, signedWalsh Z (xorVec u b₀) = σ * (M : ℤ) * chi u b₀ * signedInd X u))) ∧
+    -- (4) Exact symmetric equal-cardinality (`|X| = |Y| = |Z|`) co-isotropic coset & quadratic-cocycle classification
+    (∀ X Y Z : Finset (V k),
+      X.Nonempty → Y.Nonempty → Z.Nonempty → X.card = Y.card → Y.card = Z.card →
+      (triadDisc X Y Z ^ 2 =
         (X.card : ℤ) * Y.card * Z.card *
-          min (X.card : ℤ) (min (Y.card : ℤ) (Z.card : ℤ)) * 2 ^ k) := by
+          min (X.card : ℤ) (min (Y.card : ℤ) (Z.card : ℤ)) * 2 ^ k ↔
+        IsAntipodallyPure X ∧ IsAntipodallyPure Y ∧ IsAntipodallyPure Z ∧
+        ∃ (H : Finset (U k)) (a₀ b₀ c₀ : U k) (ψ : U k → ℤ),
+          IsEvenSubspace H ∧ perp H ⊆ H ∧ IsQuadraticCocycle H ψ ∧
+          (∀ s ∈ perp H, ψ s = chi (xorVec a₀ (xorVec b₀ c₀)) s) ∧
+          proj X = coset a₀ H ∧ proj Y = coset b₀ H ∧ proj Z = coset c₀ H ∧
+          (∀ t ∈ H, signedInd X (xorVec a₀ t) = signedInd X a₀ * ψ t * chi a₀ t) ∧
+          (∀ t ∈ H, signedInd Y (xorVec b₀ t) = signedInd Y b₀ * ψ t * chi b₀ t) ∧
+          (∀ t ∈ H, signedInd Z (xorVec c₀ t) = signedInd Z c₀ * ψ t * chi c₀ t))) ∧
+    -- (5) Exact realizable size spectrum for equal-cardinality 3-box extremizers (parity + dyadic range)
+    (∀ s : ℕ, 0 < s →
+      ((∃ X Y Z : Finset (V k),
+          X.card = s ∧ Y.card = s ∧ Z.card = s ∧
+          triadDisc X Y Z ^ 2 = (s : ℤ) ^ 4 * 2 ^ k) ↔
+        2 ∣ k ∧ ∃ d : ℕ, s = 2 ^ d ∧ k / 2 ≤ d ∧ d ≤ k ∧ (k = 0 ∨ d < k))) ∧
+    -- (6) Application: sharp `2^(k/2)` ceiling & Lagrangian classification of maximal `walshTri` blowups
+    ((∀ (X Y Z : Finset (V k)) (t : ℕ),
+        (∀ x ∈ X, ∀ y ∈ Y, ∀ z ∈ Z, walshTri x y z) →
+        t ≤ X.card → t ≤ Y.card → t ≤ Z.card →
+        t ^ 2 ≤ 2 ^ k ∧ t ≤ 2 ^ (k / 2)) ∧
+      (∀ (X Y Z : Finset (V k)) (t : ℕ),
+        X.card = t → Y.card = t → Z.card = t → t ^ 2 = 2 ^ k →
+        ((∀ x ∈ X, ∀ y ∈ Y, ∀ z ∈ Z, walshTri x y z) ↔
+          IsAntipodallyPure X ∧ IsAntipodallyPure Y ∧ IsAntipodallyPure Z ∧
+          ∃ (H : Finset (U k)) (a₀ b₀ c₀ : U k),
+            IsSubspace H ∧ perp H = H ∧
+            proj X = coset a₀ H ∧ proj Y = coset b₀ H ∧ proj Z = coset c₀ H ∧
+            signedInd X a₀ * signedInd Y b₀ * signedInd Z c₀ *
+              chi a₀ b₀ * chi b₀ c₀ * chi c₀ a₀ = 1 ∧
+            (∀ u ∈ H, signedInd X (xorVec a₀ u) = signedInd X a₀ * chi (xorVec b₀ c₀) u) ∧
+            (∀ u ∈ H, signedInd Y (xorVec b₀ u) = signedInd Y b₀ * chi (xorVec a₀ c₀) u) ∧
+            (∀ u ∈ H, signedInd Z (xorVec c₀ u) = signedInd Z c₀ * chi (xorVec a₀ b₀) u)))) := by
   sorry
 
 /-- **Regular `K_4`-Dense Walsh `2`-Graphs: Exact `2^(k/2)` `K_4`-Blowup Ceiling & Seed-Neighborhood Collapse**:

@@ -1,3 +1,4 @@
 module
 
 public import FwzK4WalshCocycleBarrier
+public import FwzK4WalshCocycleBarrier.SignedSupportStructure
